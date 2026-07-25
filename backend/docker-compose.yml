@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: web-sentinel-backend
+    # Required privileges to query host metrics and trigger Nginx checks/reloads via nsenter
+    privileged: true
+    pid: host
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/ubuntu/nginx-sites:/home/ubuntu/nginx-sites
+      - /etc/nginx/sites-enabled:/etc/nginx/sites-enabled
+      - /var/log/nginx:/var/log/nginx
+    environment:
+      - RUNNING_IN_DOCKER=true
+      - NGINX_CONFIG_DIR=/home/ubuntu/nginx-sites
+    restart: always

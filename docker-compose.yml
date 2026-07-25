@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: web-sentinel-backend
+    # Privileged and host PID namespace are required to use nsenter to reload Nginx and test configs on the host
+    privileged: true
+    pid: host
+    network_mode: host
+    volumes:
+      # Bind mounts to interact with host systems
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/nginx:/etc/nginx
+      - /var/log/nginx:/var/log/nginx
+    environment:
+      - RUNNING_IN_DOCKER=true
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: web-sentinel-frontend
+    ports:
+      - "3000:80"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: always

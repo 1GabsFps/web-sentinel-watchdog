@@ -1,0 +1,6 @@
+{
+  "name": "Web-Sentinel Watchdog",
+  "description": "Painel moderno de monitoramento de infraestrutura e status de sites com simulação em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
