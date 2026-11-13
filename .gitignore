@@ -31,6 +31,10 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+backend/data/
+data/
+dev_workspace/
+nginx/
 
 # Environment & Secrets
 .env
@@ -44,6 +48,7 @@ wheels/
 htpasswd
 *.id_rsa
 *.id_ed25519
+*.bak
 
 # Build outputs & Bundles
 /dist
@@ -56,6 +61,7 @@ htpasswd
 logs/
 *.tmp
 *.temp
+*.tmp_sentinel
 
 # Operating System & IDEs
 .DS_Store

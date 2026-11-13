@@ -8,8 +8,6 @@ RUN npm install
 
 COPY . .
 
-# Set Vite build environment to point to relative /api path
-ENV VITE_API_URL=/api
 RUN npm run build
 
 # Stage 2: Serve using Nginx

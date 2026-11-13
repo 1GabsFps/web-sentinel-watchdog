@@ -3,9 +3,12 @@ export interface Site {
   name: string;
   url: string;
   status: 'Online' | 'Offline';
-  uptime: number; // e.g. 99.98
-  responseTime: number; // in ms
-  history: number[]; // response time history for tiny charts
+  statusCode?: number;
+  uptime: number; // percentage 0..100
+  responseTime: number; // ms
+  history: number[]; // response time history
+  totalChecks?: number;
+  okChecks?: number;
   lastChecked: string;
 }
 
@@ -13,8 +16,8 @@ export interface VPSMetrics {
   cpu: {
     usage: number; // percentage
     history: number[]; // last 10 points
-    temp: number; // CPU temperature in °C
-    cores?: number; // actual logical CPU core count from host
+    temp: number | null; // CPU temperature in °C or null on Cloud VM
+    cores?: number; // logical CPU core count from host
   };
   ram: {
     used: number; // GB
@@ -32,7 +35,8 @@ export interface VPSMetrics {
     totalRx: number; // GB total received
     totalTx: number; // GB total transmitted
   };
-  nginxConfigDir?: string; // actual custom/standard config folder on host
+  nginxConfigDir?: string;
+  containerCount?: number;
 }
 
 export interface LogEntry {
@@ -68,6 +72,50 @@ export interface NginxConfigFile {
   name: string;
   content: string;
   sslStatus: 'Active' | 'Expiring' | 'None';
-  sslExpiryDate?: string;
+  sslExpiryDate?: string | null;
   isEnabled: boolean;
+}
+
+export interface SystemService {
+  name: string;
+  displayName: string;
+  category: 'web' | 'container' | 'security' | 'system' | 'network' | string;
+  description: string;
+  status: string;
+  subState: string;
+  enabled: string;
+  activeSince: string;
+  isProtected: boolean;
+}
+
+export interface FileItem {
+  name: string;
+  path: string;
+  isDir: boolean;
+  size: number;
+  modified: string;
+  permissions: string;
+}
+
+export interface FileListResponse {
+  currentPath: string;
+  parentPath: string | null;
+  basePath: string;
+  items: FileItem[];
+}
+
+export interface FileContentResponse {
+  name: string;
+  path: string;
+  content: string;
+  size: number;
+  extension: string;
+  modified: string;
+}
+
+export interface NginxErrorLogsResponse {
+  path: string;
+  count: number;
+  logs: string;
+  lines: string[];
 }
